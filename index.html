@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Westroad Autogarage & Car Wash | Kiambu, Limuru Road</title>
+  <meta name="description" content="Westroad Autogarage — premium car garage services and car wash in Kiambu along Limuru Road to Ndenderu. Expert mechanics, full car wash, diagnostics & more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --deep: #111214;
+      --panel: #161819;
+      --card: #1c1e20;
+      --border: rgba(255,255,255,0.07);
+      --gold: #c9933a;
+      --gold-light: #e8b55a;
+      --gold-dim: rgba(201,147,58,0.15);
+      --white: #f4f2ee;
+      --muted: #7a7876;
+      --red: #c0392b;
+      --nav-h: 72px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(10,10,10,0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      border: 1.5px solid var(--gold);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon svg { width: 22px; height: 22px; fill: var(--gold); }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .nav-logo-main { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--white); letter-spacing: 2px; }
+    .nav-logo-sub { font-size: 9px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; font-weight: 500; }
+
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      text-decoration: none; font-weight: 500;
+      transition: color 0.25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--gold); transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      background: var(--gold); color: var(--black) !important;
+      padding: 9px 24px; border-radius: 2px;
+      font-weight: 600 !important; letter-spacing: 2px !important;
+      transition: background 0.25s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+    .nav-cta::after { display: none !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 26px; height: 2px; background: var(--white); transition: 0.3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: var(--nav-h);
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, rgba(201,147,58,0.06) 0%, transparent 50%),
+        linear-gradient(to bottom, rgba(10,10,10,0.1) 0%, rgba(10,10,10,0.7) 100%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9933a' fill-opacity='0.03'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Animated diagonal lines */
+    .hero-lines {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    }
+    .hero-lines::before, .hero-lines::after {
+      content: '';
+      position: absolute;
+      width: 1px; height: 200%;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      opacity: 0.12;
+      animation: slide-line 8s linear infinite;
+    }
+    .hero-lines::before { left: 25%; animation-delay: 0s; }
+    .hero-lines::after { left: 75%; animation-delay: -4s; }
+    @keyframes slide-line {
+      from { transform: translateY(-50%); }
+      to { transform: translateY(0%); }
+    }
+
+    /* Big angled accent block */
+    .hero-accent {
+      position: absolute; right: -80px; top: 0; bottom: 0;
+      width: 52%;
+      background: var(--deep);
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+      border-left: none;
+    }
+    .hero-accent-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1200&q=80') center/cover no-repeat;
+      opacity: 0.25;
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+    .hero-accent-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--black), transparent 30%),
+                  linear-gradient(to top, var(--black) 0%, transparent 40%);
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 48px; max-width: 700px;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 28px;
+      opacity: 0; animation: fade-up 0.8s ease 0.2s forwards;
+    }
+    .hero-tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+
+    .hero-h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 9vw, 120px);
+      line-height: 0.92; letter-spacing: 3px;
+      color: var(--white);
+      opacity: 0; animation: fade-up 0.9s ease 0.35s forwards;
+    }
+    .hero-h1 em {
+      font-style: normal; color: var(--gold);
+      display: block;
+    }
+
+    .hero-desc {
+      margin-top: 28px; max-width: 440px;
+      font-size: 16px; color: var(--muted); line-height: 1.8;
+      opacity: 0; animation: fade-up 0.9s ease 0.5s forwards;
+    }
+
+    .hero-loc {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 20px; color: var(--muted); font-size: 13px; letter-spacing: 1px;
+      opacity: 0; animation: fade-up 0.9s ease 0.6s forwards;
+    }
+    .hero-loc svg { flex-shrink: 0; }
+
+    .hero-actions {
+      display: flex; gap: 16px; align-items: center;
+      margin-top: 40px;
+      opacity: 0; animation: fade-up 0.9s ease 0.7s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--gold); color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif; font-size: 14px;
+      font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      padding: 16px 36px; border-radius: 2px; text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid var(--border); color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif; font-size: 14px;
+      font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+      padding: 15px 32px; border-radius: 2px; text-decoration: none;
+      transition: border-color 0.25s, color 0.25s, transform 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 48px; margin-top: 64px;
+      padding-top: 48px; border-top: 1px solid var(--border);
+      opacity: 0; animation: fade-up 0.9s ease 0.85s forwards;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 44px; color: var(--gold); line-height: 1;
+    }
+    .stat-label { font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--gold); padding: 14px 0; overflow: hidden;
+    }
+    .marquee-inner {
+      display: flex; gap: 0;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 20px;
+      padding: 0 32px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--black);
+    }
+    .marquee-dot { width: 5px; height: 5px; background: var(--black); border-radius: 50%; opacity: 0.4; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 48px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 16px;
+    }
+    .section-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 5vw, 64px);
+      letter-spacing: 2px; line-height: 1;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 16px; max-width: 480px;
+      line-height: 1.8;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--deep); }
+
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 64px; gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .service-card {
+      background: var(--card);
+      padding: 44px 36px;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover { background: #202224; }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px; color: var(--gold-dim);
+      line-height: 1; position: absolute;
+      right: 28px; top: 24px;
+      transition: color 0.3s;
+    }
+    .service-card:hover .service-num { color: rgba(201,147,58,0.25); }
+
+    .service-icon {
+      width: 48px; height: 48px; margin-bottom: 24px;
+      background: var(--gold-dim); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .service-icon svg { width: 24px; height: 24px; fill: var(--gold); }
+
+    .service-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .service-desc { font-size: 14px; color: var(--muted); line-height: 1.75; }
+    .service-list {
+      margin-top: 16px; list-style: none;
+    }
+    .service-list li {
+      font-size: 13px; color: var(--muted); padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .service-list li::before {
+      content: ''; display: block; width: 4px; height: 4px;
+      border-radius: 50%; background: var(--gold); flex-shrink: 0;
+    }
+    .service-list li:last-child { border-bottom: none; }
+
+    /* ── WHY US ── */
+    #why {
+      background: var(--black);
+      position: relative; overflow: hidden;
+    }
+    #why::before {
+      content: 'WESTROAD';
+      position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 200px; color: rgba(201,147,58,0.03);
+      white-space: nowrap; pointer-events: none;
+      letter-spacing: -5px;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+
+    .why-visual {
+      position: relative; aspect-ratio: 4/5;
+    }
+    .why-img-main {
+      width: 80%; height: 85%;
+      background: url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=800&q=80') center/cover no-repeat;
+      border-radius: 2px; position: relative;
+    }
+    .why-img-accent {
+      position: absolute; bottom: 0; right: 0;
+      width: 55%; height: 50%;
+      background: url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=600&q=80') center/cover no-repeat;
+      border-radius: 2px;
+      border: 4px solid var(--black);
+    }
+    .why-badge {
+      position: absolute; top: 30px; right: 0;
+      background: var(--gold); color: var(--black);
+      padding: 20px 24px; text-align: center; border-radius: 2px;
+    }
+    .why-badge-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1;
+    }
+    .why-badge-label { font-size: 9px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; }
+
+    .why-points { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
+    .why-point {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding-bottom: 28px; border-bottom: 1px solid var(--border);
+    }
+    .why-point:last-child { border-bottom: none; padding-bottom: 0; }
+    .why-point-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 2px;
+    }
+    .why-point-icon svg { width: 20px; height: 20px; fill: var(--gold); }
+    .why-point-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 4px;
+    }
+    .why-point-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ── CAR WASH ── */
+    #carwash { background: var(--deep); }
+
+    .wash-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 56px;
+    }
+
+    .wash-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 2px; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+      position: relative;
+    }
+    .wash-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .wash-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, var(--card), #221d12);
+    }
+
+    .wash-badge-feat {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--gold); color: var(--black);
+      font-size: 9px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+    }
+
+    .wash-card-top {
+      padding: 36px 32px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wash-tier {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 3px;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .wash-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px; letter-spacing: 2px; line-height: 1.1;
+    }
+    .wash-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px; color: var(--gold); line-height: 1;
+      margin-top: 12px;
+    }
+    .wash-price span { font-family: 'Barlow', sans-serif; font-size: 16px; color: var(--muted); font-weight: 300; }
+
+    .wash-card-body { padding: 24px 32px 32px; }
+    .wash-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .wash-features li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 14px; color: var(--muted);
+    }
+    .wash-features li.yes { color: var(--white); }
+    .check { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .check.y { background: var(--gold-dim); }
+    .check.n { background: rgba(255,255,255,0.04); }
+    .check.y svg { width: 10px; height: 10px; fill: var(--gold); }
+    .check.n svg { width: 10px; height: 10px; fill: #444; }
+
+    .wash-cta {
+      display: block; width: 100%; margin-top: 28px;
+      background: transparent; border: 1px solid var(--border);
+      color: var(--white); text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; padding: 14px;
+      border-radius: 2px; cursor: pointer;
+      transition: border-color 0.25s, background 0.25s;
+      text-decoration: none;
+    }
+    .wash-card:hover .wash-cta,
+    .wash-card.featured .wash-cta { background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+    /* ── PROCESS ── */
+    #process { background: var(--black); }
+
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; margin-top: 64px;
+      position: relative;
+    }
+    .process-steps::before {
+      content: ''; position: absolute;
+      top: 36px; left: 10%; right: 10%;
+      height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .process-step { padding: 0 24px; text-align: center; }
+    .process-num {
+      width: 72px; height: 72px; border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-family: 'Bebas Neue', sans-serif; font-size: 28px;
+      color: var(--gold); background: var(--black);
+      position: relative; z-index: 1;
+    }
+    .process-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .process-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--deep); }
+
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 56px;
+    }
+
+    .testimonial-card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 36px; border-radius: 2px;
+      transition: border-color 0.3s;
+    }
+    .testimonial-card:hover { border-color: var(--gold); }
+
+    .stars { display: flex; gap: 4px; margin-bottom: 20px; }
+    .star { width: 14px; height: 14px; fill: var(--gold); }
+
+    .testimonial-text {
+      font-size: 15px; color: var(--white); line-height: 1.8;
+      font-style: italic; margin-bottom: 28px;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--gold-dim); border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--gold);
+    }
+    .author-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .author-car { font-size: 12px; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--black); }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; margin-top: 56px;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 32px; }
+
+    .contact-item { display: flex; gap: 18px; align-items: flex-start; }
+    .contact-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 2px;
+    }
+    .contact-icon svg { width: 20px; height: 20px; fill: var(--gold); }
+    .contact-label { font-size: 10px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+    .contact-value { font-size: 15px; color: var(--white); }
+    .contact-value a { color: var(--white); text-decoration: none; }
+    .contact-value a:hover { color: var(--gold); }
+
+    .contact-hours {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 28px; border-radius: 2px; margin-top: 8px;
+    }
+    .hours-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); font-weight: 700; margin-bottom: 16px;
+    }
+    .hours-row {
+      display: flex; justify-content: space-between;
+      font-size: 14px; padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--muted); }
+    .hours-time { color: var(--white); font-weight: 500; }
+    .hours-open { color: var(--gold); }
+
+    /* Contact Form */
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-field { display: flex; flex-direction: column; gap: 8px; }
+    .form-label { font-size: 10px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .form-input, .form-select, .form-textarea {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--white); font-family: 'Barlow', sans-serif;
+      font-size: 15px; font-weight: 300;
+      padding: 14px 16px; border-radius: 2px;
+      outline: none; transition: border-color 0.25s;
+      width: 100%;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-select option { background: var(--card); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-input::placeholder, .form-textarea::placeholder { color: #444; }
+
+    /* ── MAP STRIP ── */
+    .map-strip {
+      background: var(--deep);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+      height: 320px; position: relative; overflow: hidden;
+    }
+    .map-strip iframe { width: 100%; height: 100%; border: none; filter: grayscale(1) invert(0.88); opacity: 0.6; }
+    .map-overlay {
+      position: absolute; top: 50%; left: 80px; transform: translateY(-50%);
+      background: var(--black); border: 1px solid var(--gold);
+      padding: 24px 28px; border-radius: 2px; z-index: 2;
+    }
+    .map-overlay-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px; letter-spacing: 2px; color: var(--gold);
+    }
+    .map-overlay-addr { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .map-dir-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 14px;
+      background: var(--gold); color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; padding: 10px 20px;
+      border-radius: 2px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .map-dir-btn:hover { background: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep); padding: 64px 48px 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+
+    .footer-brand { }
+    .footer-logo-main { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px; }
+    .footer-logo-sub { font-size: 9px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; font-weight: 500; margin-bottom: 16px; }
+    .footer-desc { font-size: 14px; color: var(--muted); line-height: 1.8; max-width: 300px; }
+
+    .footer-col-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); font-weight: 700; margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 32px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    .socials { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .social-link:hover { border-color: var(--gold); background: var(--gold-dim); }
+    .social-link svg { width: 16px; height: 16px; fill: var(--muted); transition: fill 0.25s; }
+    .social-link:hover svg { fill: var(--gold); }
+
+    /* ── FLOATING CTA ── */
+    .float-cta {
+      position: fixed; bottom: 28px; right: 28px; z-index: 50;
+      display: flex; flex-direction: column; gap: 12px; align-items: flex-end;
+    }
+    .float-btn {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--gold); color: var(--black);
+      padding: 12px 20px; border-radius: 100px;
+      text-decoration: none; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 1px;
+      box-shadow: 0 4px 24px rgba(201,147,58,0.4);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .float-btn:hover { background: var(--gold-light); transform: scale(1.04); }
+    .float-btn.whatsapp { background: #25D366; box-shadow: 0 4px 24px rgba(37,211,102,0.3); }
+    .float-btn.whatsapp:hover { background: #20bd5a; }
+    .float-btn svg { width: 18px; height: 18px; fill: var(--black); }
+    .float-btn.whatsapp svg { fill: white; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── MOBILE NAV MENU ── */
+    .mobile-menu {
+      display: none; position: fixed;
+      top: var(--nav-h); left: 0; right: 0; bottom: 0;
+      background: rgba(10,10,10,0.97);
+      z-index: 99; flex-direction: column;
+      align-items: center; justify-content: center; gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px; letter-spacing: 4px;
+      color: var(--white); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-accent { display: none; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-visual { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 72px 20px; }
+      .hero-content { padding: 0 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .wash-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .process-steps::before { display: none; }
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-stats { gap: 28px; flex-wrap: wrap; }
+      .map-overlay { left: 20px; right: 20px; }
+      .services-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-main">Westroad</span>
+      <span class="nav-logo-sub">Autogarage & Car Wash</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#carwash">Car Wash</a></li>
+    <li><a href="#why">About Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#carwash" onclick="toggleMenu()">Car Wash</a>
+  <a href="#why" onclick="toggleMenu()">About</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-accent-img"></div>
+  <div class="hero-accent-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Kiambu · Limuru Road</div>
+    <h1 class="hero-h1">
+      Your Car<br>
+      <em>Deserves</em><br>
+      The Best
+    </h1>
+    <p class="hero-desc">
+      Premium garage services and car wash in the heart of Ndenderu.
+      Expert mechanics, quality parts, and an unmatched finish — every single time.
+    </p>
+    <div class="hero-loc">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9933a" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Along Limuru Road to Ndenderu, Kiambu County
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        Book a Service
+      </a>
+      <a href="tel:+254700000000" class="btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        Call Us Now
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">3K+</div>
+        <div class="stat-label">Cars Serviced</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner" id="marquee">
+    <!-- duplicated for seamless loop -->
+    <div class="marquee-item">Engine Repair <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Car Wash <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Oil Change <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Diagnostics <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Brake Service <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Suspension <span class="marquee-dot"></span></div>
+    <div class="marquee-item">AC Repair <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Tyre Service <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Detailing <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Engine Repair <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Car Wash <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Oil Change <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Diagnostics <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Brake Service <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Suspension <span class="marquee-dot"></span></div>
+    <div class="marquee-item">AC Repair <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Tyre Service <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Detailing <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <div>
+        <div class="section-tag">What We Do</div>
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-sub">From quick oil changes to full engine overhauls — we handle every make and model with expertise.</p>
+      </div>
+      <a href="#contact" class="btn-ghost">View All Services</a>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <span class="service-num">01</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M13.5 2c-5.629 0-10.212 4.436-10.475 10H0l4 5.5 4-5.5H5.548C5.798 7.593 9.277 4 13.5 4c4.411 0 8 3.589 8 8s-3.589 8-8 8c-1.664 0-3.21-.506-4.5-1.36v2.396C10.495 21.641 11.96 22 13.5 22c5.523 0 10-4.477 10-10S19.023 2 13.5 2z"/></svg>
+        </div>
+        <div class="service-title">Engine Diagnostics & Repair</div>
+        <p class="service-desc">Advanced computer diagnostics and mechanical engine repair for all vehicle types.</p>
+        <ul class="service-list">
+          <li>OBD-II Computer Diagnostics</li>
+          <li>Engine Overhaul & Rebuild</li>
+          <li>Timing Belt Replacement</li>
+          <li>Gasket & Seal Repair</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-num">02</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l6 2.67V11c0 3.88-2.64 7.43-6 8.59-3.36-1.16-6-4.71-6-8.59V7.67L12 5zm-1 7h2v4h-2v-4zm0-4h2v2h-2V8z"/></svg>
+        </div>
+        <div class="service-title">Brake System Service</div>
+        <p class="service-desc">Full brake inspection, pad replacement, rotor resurfacing, and hydraulic system service.</p>
+        <ul class="service-list">
+          <li>Brake Pad & Rotor Replacement</li>
+          <li>Brake Fluid Flush</li>
+          <li>ABS System Service</li>
+          <li>Handbrake Adjustment</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-num">03</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M19.5 8.5l-7.5 7.5-4-4 1.5-1.5 2.5 2.5 6-6 1.5 1.5zm2.5 3.5c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10zm-2 0c0-4.42-3.58-8-8-8s-8 3.58-8 8 3.58 8 8 8 8-3.58 8-8z"/></svg>
+        </div>
+        <div class="service-title">Oil Change & Lubrication</div>
+        <p class="service-desc">Full synthetic, semi-synthetic, and conventional oil changes with genuine filter replacements.</p>
+        <ul class="service-list">
+          <li>Engine Oil Replacement</li>
+          <li>Oil Filter Change</li>
+          <li>Fluid Top-Up Checks</li>
+          <li>27-Point Vehicle Check</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="service-num">04</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M17.66 11.2C17.43 10.9 17.15 10.64 16.89 10.38C16.22 9.78 15.46 9.35 14.82 8.72C13.33 7.26 13 4.85 13.95 3C13 3.23 12.17 3.75 11.46 4.32C8.87 6.4 7.85 10.07 9.07 13.22C9.11 13.32 9.15 13.42 9.15 13.55C9.15 13.77 9 13.97 8.8 14.05C8.57 14.15 8.33 14.09 8.14 13.93C8.08 13.88 8.04 13.83 8 13.76C6.87 12.33 6.69 10.28 7.45 8.64C5.78 10 4.87 12.3 5 14.47C5.06 14.97 5.12 15.47 5.29 15.97C5.43 16.57 5.7 17.17 6 17.7C7.08 19.43 8.95 20.67 10.96 20.92C13.1 21.19 15.39 20.8 17.03 19.32C18.86 17.66 19.5 15 18.56 12.72L18.43 12.46C18.22 12 17.66 11.2 17.66 11.2Z"/></svg>
+        </div>
+        <div class="service-title">Suspension & Steering</div>
+        <p class="service-desc">Restore your ride comfort and handling precision with our full suspension service.</p>
+        <ul class="service-list">
+          <li>Shock Absorber Replacement</li>
+          <li>Wheel Alignment & Balancing</li>
+          <li>Tie Rod & Ball Joint Service</li>
+          <li>Power Steering Repair</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-num">05</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/></svg>
+        </div>
+        <div class="service-title">Air Conditioning Service</div>
+        <p class="service-desc">AC regas, compressor repair, and full climate control diagnostics for total cabin comfort.</p>
+        <ul class="service-list">
+          <li>AC Recharge & Leak Test</li>
+          <li>Compressor Replacement</li>
+          <li>Condenser Cleaning</li>
+          <li>Cabin Filter Replacement</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-num">06</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        <div class="service-title">Electrical & Auto-Electrics</div>
+        <p class="service-desc">Battery testing, alternator replacement, wiring, and full electrical system diagnostics.</p>
+        <ul class="service-list">
+          <li>Battery Replacement & Test</li>
+          <li>Alternator & Starter Repair</li>
+          <li>Wiring & Fuse Diagnosis</li>
+          <li>Dashboard Warning Lights</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-visual reveal">
+        <div class="why-img-main"></div>
+        <div class="why-img-accent"></div>
+        <div class="why-badge">
+          <div class="why-badge-num">8+</div>
+          <div class="why-badge-label">Years<br>Serving<br>Kiambu</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-tag reveal">Why Choose Us</div>
+        <h2 class="section-title reveal">Built on Trust.<br>Driven by Quality.</h2>
+        <p class="section-sub reveal">Westroad Autogarage has been the go-to workshop for drivers along Limuru Road — delivering honest service, fair pricing, and results you can feel.</p>
+
+        <div class="why-points">
+          <div class="why-point reveal">
+            <div class="why-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <div>
+              <div class="why-point-title">Certified & Experienced Mechanics</div>
+              <p class="why-point-desc">Our team brings years of hands-on expertise with Japanese, European, and local vehicles — trained to handle any challenge.</p>
+            </div>
+          </div>
+          <div class="why-point reveal reveal-delay-1">
+            <div class="why-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+            </div>
+            <div>
+              <div class="why-point-title">Genuine Parts & Quality Products</div>
+              <p class="why-point-desc">We only use OEM-grade and quality aftermarket parts — no shortcuts, no compromises on your safety.</p>
+            </div>
+          </div>
+          <div class="why-point reveal reveal-delay-2">
+            <div class="why-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <div class="why-point-title">Conveniently Located in Ndenderu</div>
+              <p class="why-point-desc">Right along Limuru Road — easy to find, with ample parking space and a comfortable customer waiting area.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAR WASH -->
+<section id="carwash">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Shine & Sparkle</div>
+      <h2 class="section-title">Car Wash Packages</h2>
+      <p class="section-sub">From a quick exterior rinse to a full interior-exterior detailing — choose the package that fits your needs.</p>
+    </div>
+
+    <div class="wash-grid">
+
+      <div class="wash-card reveal">
+        <div class="wash-card-top">
+          <div class="wash-tier">Basic</div>
+          <div class="wash-name">Express Wash</div>
+          <div class="wash-price">KSh 300 <span>/ wash</span></div>
+        </div>
+        <div class="wash-card-body">
+          <ul class="wash-features">
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Exterior Hand Wash</li>
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Wheel & Tyre Rinse</li>
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Window Wipe-Down</li>
+            <li><div class="check n"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></div>Interior Vacuum</li>
+            <li><div class="check n"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></div>Dashboard Polish</li>
+            <li><div class="check n"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></div>Wax & Shine</li>
+          </ul>
+          <a href="#contact" class="wash-cta">Choose Express</a>
+        </div>
+      </div>
+
+      <div class="wash-card featured reveal reveal-delay-1">
+        <span class="wash-badge-feat">Most Popular</span>
+        <div class="wash-card-top">
+          <div class="wash-tier">Standard</div>
+          <div class="wash-name">Full Body Wash</div>
+          <div class="wash-price">KSh 600 <span>/ wash</span></div>
+        </div>
+        <div class="wash-card-body">
+          <ul class="wash-features">
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Exterior Hand Wash</li>
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Wheel & Tyre Clean</li>
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Interior Vacuum</li>
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Dashboard Polish</li>
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Window Cleaning (In & Out)</li>
+            <li><div class="check n"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></div>Wax & Shine</li>
+          </ul>
+          <a href="#contact" class="wash-cta">Choose Full Body</a>
+        </div>
+      </div>
+
+      <div class="wash-card reveal reveal-delay-2">
+        <div class="wash-card-top">
+          <div class="wash-tier">Premium</div>
+          <div class="wash-name">Full Detailing</div>
+          <div class="wash-price">KSh 1,500 <span>/ wash</span></div>
+        </div>
+        <div class="wash-card-body">
+          <ul class="wash-features">
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Full Exterior Wash & Dry</li>
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Deep Interior Vacuum & Steam</li>
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Leather / Seat Conditioning</li>
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Dashboard, Console & Trim Polish</li>
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Wax, Buff & Tyre Shine</li>
+            <li class="yes"><div class="check y"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>Engine Bay Wash</li>
+          </ul>
+          <a href="#contact" class="wash-cta">Choose Detailing</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <div class="section-tag" style="justify-content:center;">How It Works</div>
+      <h2 class="section-title">Simple & Transparent</h2>
+      <p class="section-sub" style="margin:0 auto;">No hidden costs, no surprises. Just clear communication and great workmanship.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="process-num">01</div>
+        <div class="process-title">Book or Drive In</div>
+        <p class="process-desc">Call us, WhatsApp, or simply drive in. We welcome walk-ins any day of the week.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="process-num">02</div>
+        <div class="process-title">Free Inspection</div>
+        <p class="process-desc">Our mechanic does a thorough check and gives you a clear, honest diagnosis and quote.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="process-num">03</div>
+        <div class="process-title">We Get to Work</div>
+        <p class="process-desc">With your approval, we carry out the service using quality parts and proven techniques.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="process-num">04</div>
+        <div class="process-title">Drive Away Happy</div>
+        <p class="process-desc">We do a final quality check, explain the work done, and you're back on the road.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <div class="section-tag" style="justify-content:center;">Customer Reviews</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card reveal">
+        <div class="stars">
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Best garage on Limuru Road, no question. My Subaru had a persistent engine knocking issue that two other garages couldn't fix. Westroad diagnosed and resolved it in a day. Honest pricing too."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JK</div>
+          <div>
+            <div class="author-name">James Kariuki</div>
+            <div class="author-car">Subaru Forester Owner</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars">
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"I come for the full detailing package every month. The car wash team is thorough, fast, and always leaves my car looking brand new. The interior steam clean is particularly impressive."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">FM</div>
+          <div>
+            <div class="author-name">Faith Mwangi</div>
+            <div class="author-car">Toyota Vitz Owner</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars">
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"My company sends all our fleet vehicles here. Reliable, professional, and transparent with every invoice. The mechanics actually explain what they're doing and why. Highly recommend."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DO</div>
+          <div>
+            <div class="author-name">David Otieno</div>
+            <div class="author-car">Fleet Manager, Ndenderu</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Get in Touch</div>
+      <h2 class="section-title">Book a Service</h2>
+      <p class="section-sub">Tell us what your car needs and we'll get back to you promptly. Or just drive in!</p>
+    </div>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info reveal">
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-value">Along Limuru Road to Ndenderu<br>Kiambu County, Kenya</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value">
+                <a href="tel:+254700000000">+254 700 000 000</a><br>
+                <a href="tel:+254711000000">+254 711 000 000</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value"><a href="mailto:info@westroad.co.ke">info@westroad.co.ke</a></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="contact-hours reveal">
+          <div class="hours-title">Working Hours</div>
+          <div class="hours-row">
+            <span class="hours-day">Monday – Friday</span>
+            <span class="hours-time hours-open">7:00 AM – 7:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Saturday</span>
+            <span class="hours-time hours-open">7:00 AM – 6:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Sunday</span>
+            <span class="hours-time hours-open">8:00 AM – 4:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Public Holidays</span>
+            <span class="hours-time" style="color:var(--muted);">Call to Confirm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal">
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-input" placeholder="e.g. John Kamau" />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-input" placeholder="07XX XXX XXX" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Vehicle Make & Model</label>
+            <input type="text" class="form-input" placeholder="e.g. Toyota Harrier 2019" />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Service Required</label>
+            <select class="form-select">
+              <option value="" disabled selected>Select a service...</option>
+              <optgroup label="Garage Services">
+                <option>Engine Diagnostics & Repair</option>
+                <option>Brake System Service</option>
+                <option>Oil Change & Lubrication</option>
+                <option>Suspension & Steering</option>
+                <option>Air Conditioning Service</option>
+                <option>Electrical & Auto-Electrics</option>
+                <option>Tyre Service & Alignment</option>
+                <option>General Service</option>
+              </optgroup>
+              <optgroup label="Car Wash">
+                <option>Express Wash – KSh 300</option>
+                <option>Full Body Wash – KSh 600</option>
+                <option>Full Detailing – KSh 1,500</option>
+              </optgroup>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Additional Details</label>
+            <textarea class="form-textarea" placeholder="Describe any symptoms, sounds, or specific issues you've noticed..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%; justify-content:center;" onclick="submitForm(event)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            Send Booking Request
+          </button>
+          <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:8px;">
+            We respond within 1–2 hours during business hours.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP STRIP -->
+<div class="map-strip">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.58!2d36.6!3d-1.18!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f3f9b%3A0x0!2sNdenderu%2C%20Kiambu!5e0!3m2!1sen!2ske!4v1"
+    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    title="Westroad Autogarage Location"></iframe>
+  <div class="map-overlay">
+    <div class="map-overlay-title">Westroad Autogarage</div>
+    <div class="map-overlay-addr">Limuru Road, Ndenderu · Kiambu</div>
+    <a href="https://maps.google.com/?q=Ndenderu+Kiambu+Kenya" target="_blank" rel="noopener" class="map-dir-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Get Directions
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo-main">Westroad</div>
+      <div class="footer-logo-sub">Autogarage & Car Wash</div>
+      <p class="footer-desc">Your trusted automotive partner along Limuru Road. Quality service, honest prices, and a team that genuinely cares about your vehicle.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Engine Repair</a></li>
+        <li><a href="#services">Brake Service</a></li>
+        <li><a href="#services">Oil Change</a></li>
+        <li><a href="#services">Suspension</a></li>
+        <li><a href="#services">AC Service</a></li>
+        <li><a href="#services">Electricals</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Car Wash</div>
+      <ul class="footer-links">
+        <li><a href="#carwash">Express Wash</a></li>
+        <li><a href="#carwash">Full Body Wash</a></li>
+        <li><a href="#carwash">Full Detailing</a></li>
+        <li><a href="#carwash">Engine Bay Wash</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:+254700000000">+254 700 000 000</a></li>
+        <li><a href="mailto:info@westroad.co.ke">info@westroad.co.ke</a></li>
+        <li><a href="#">Limuru Road, Ndenderu</a></li>
+        <li><a href="#">Kiambu County, Kenya</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Westroad Autogarage & Car Wash. All rights reserved.</span>
+    <div class="socials">
+      <!-- Facebook -->
+      <a href="#" class="social-link" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <!-- Instagram -->
+      <a href="#" class="social-link" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="var(--black)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" style="stroke:var(--black);stroke-width:1.5"/></svg>
+      </a>
+      <!-- WhatsApp -->
+      <a href="https://wa.me/254700000000" class="social-link" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-cta">
+  <a href="https://wa.me/254700000000?text=Hello%20Westroad%20Autogarage%2C%20I'd%20like%20to%20book%20a%20service." target="_blank" class="float-btn whatsapp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp Us
+  </a>
+  <a href="tel:+254700000000" class="float-btn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    Call Now
+  </a>
+</div>
+
+<script>
+  // Mobile nav toggle
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Form submission
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✓ Request Sent! We\'ll contact you soon.';
+    btn.style.background = '#25D366';
+    setTimeout(() => {
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> Send Booking Request';
+      btn.style.background = '';
+    }, 4000);
+  }
+
+  // Sticky nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background =
+      window.scrollY > 60 ? 'rgba(10,10,10,0.97)' : 'rgba(10,10,10,0.88)';
+  });
+</script>
+
+</body>
+</html>
